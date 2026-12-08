@@ -6,7 +6,7 @@ A pretrained **YOLO11 Nano** model (COCO, 80 classes) was fine-tuned on the **Ul
 dataset to detect workers, their personal protective equipment and missing equipment. The fine-tuned weights
 (`best.pt`) are served through a **Streamlit** web application.
 
-**Live app:** https://ppe-mervan.streamlit.app/  <!-- replace after deployment -->
+**Live app:** https://ppe-mervan.streamlit.app/
 
 ## Repository contents
 
@@ -35,20 +35,20 @@ dataset to detect workers, their personal protective equipment and missing equip
 - **Pretrained model:** `yolo11n.pt` (Ultralytics YOLO11, COCO) — https://docs.ultralytics.com/models/yolo11/ ·
   https://github.com/ultralytics/ultralytics
 - **Fine-tuning:** epochs 30 · image size 640 · batch 16 · optimizer `auto` · default augmentation · seed 42 ·
-  Google Colab T4 GPU. Best epoch selected on validation mAP → `best.pt`.
+  Google Colab Tesla T4 GPU, 11.4 min training. Best epoch selected on validation mAP → `best.pt`.
 
 ## Results (held-out test set, 100 images)
 
 | Metric | Value |
 |---|---|
-| Precision | … |
-| Recall | … |
-| F1-score | … |
-| mAP@0.5 | … |
-| mAP@0.5:0.95 | … |
-| Inference time / image | … ms (Colab T4) |
+| Precision | 0.888 |
+| Recall | 0.709 |
+| F1-score | 0.788 |
+| mAP@0.5 | 0.774 |
+| mAP@0.5:0.95 | 0.556 |
+| Inference time / image | 12.2 ms (Colab Tesla T4, batch 1) |
 
-Baseline vs fine-tuned (shared class *Person*, IoU ≥ 0.5): pretrained F1 … → fine-tuned F1 …;
+Baseline vs fine-tuned (shared class *Person*, IoU ≥ 0.5): pretrained F1 0.921 → fine-tuned F1 0.950 (recall 0.872 → 0.946);
 the pretrained COCO model cannot detect any PPE class.
 
 ## Run locally
