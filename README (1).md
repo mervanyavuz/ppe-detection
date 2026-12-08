@@ -6,7 +6,7 @@ A pretrained **YOLO11 Nano** model (COCO, 80 classes) was fine-tuned on the **Ul
 dataset to detect workers, their personal protective equipment and missing equipment. The fine-tuned weights
 (`best.pt`) are served through a **Streamlit** web application.
 
-**Live app:** https://YOUR-APP.streamlit.app  <!-- replace after deployment -->
+**Live app:** https://ppe-mervan.streamlit.app/  <!-- replace after deployment -->
 
 ## Repository contents
 
